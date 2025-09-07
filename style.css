@@ -105,3 +105,9 @@ body {
     z-index: 9999;
   }
   
+  .session-tracker {
+    font-size: 10px;
+    color: #555;
+    margin-top: 5px;
+    font-family: 'Quicksand', sans-serif;
+  }

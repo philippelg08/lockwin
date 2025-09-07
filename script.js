@@ -57,7 +57,7 @@ function resetTimer() {
   running = false;
   if (workSession) {
     minutes = 25;
-    speech.textContent = "Stay locked in! 🐧🔒";
+    speech.textContent = "Let's lock in! 🐧🔒";
   } else {
     minutes = 5;
     speech.textContent = "Break time! 😴";
@@ -174,4 +174,31 @@ function launchConfetti() {
     cancelAnimationFrame(animFrame);
     ctx.clearRect(0,0,canvas.width,canvas.height);
   }, 4000);
+}
+
+// ---------------- Sessions ----------------
+
+let sessionCount = 0; // new variable
+
+const sessionTracker = document.getElementById("sessionTracker");
+
+function timerFinished() {
+  if (workSession) {
+    sessionCount++; // increment after work session
+    sessionTracker.textContent = `Sessions: ${sessionCount}`;
+    
+    launchConfetti();
+    lockwin.classList.add("celebrate");
+    setTimeout(() => lockwin.classList.remove("celebrate"), 1000);
+    speech.textContent = "Break time! 🛌";
+    workSession = false;
+    minutes = 5;
+  } else {
+    speech.textContent = "Back to work! 💪";
+    workSession = true;
+    minutes = 25;
+  }
+  seconds = 0;
+  updateDisplay();
+  startTimer();
 }
