@@ -1,18 +1,30 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Lockwin</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Lockwin</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <div class="lockwin-container">
-        <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin">
-        <div id="speech" class="speech-bubble">Stay locked in! 💪</div>
-      </div>
+  <div class="lockwin-container">
+    <div class="lockwin-wrapper">
+      <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin">
+      <div id="speech" class="speech-bubble">Stay locked in! 💪</div>
+    </div>
 
-    <script src="script.js"></script>
+    <div class="timer">
+      <span id="minutes">25</span><span class="separator">:</span><span id="seconds">00</span>
+    </div>
+    
+    <div class="controls">
+      <button id="start">Start</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
