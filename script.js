@@ -1,92 +1,108 @@
-let timer;
-let isRunning = false;
+let timerInterval;
 let minutes = 25;
 let seconds = 0;
+let running = false;
+let workSession = true; // true = work, false = break
 
-const minutesDisplay = document.getElementById("minutes");
-const secondsDisplay = document.getElementById("seconds");
+const minutesEl = document.getElementById("minutes");
+const secondsEl = document.getElementById("seconds");
 const startBtn = document.getElementById("start");
 const pauseBtn = document.getElementById("pause");
 const resetBtn = document.getElementById("reset");
+const lockwin = document.getElementById("lockwin");
+const speech = document.getElementById("speech");
+const container = document.querySelector('.lockwin-container');
 
 function updateDisplay() {
-  minutesDisplay.textContent = String(minutes).padStart(2, "0");
-  secondsDisplay.textContent = String(seconds).padStart(2, "0");
+  minutesEl.textContent = String(minutes).padStart(2,"0");
+  secondsEl.textContent = String(seconds).padStart(2,"0");
+  
+  // Urgent in last 10 seconds
+  if (minutes === 0 && seconds <= 10) {
+    minutesEl.parentElement.classList.add("urgent");
+  } else {
+    minutesEl.parentElement.classList.remove("urgent");
+  }
 }
 
 function startTimer() {
-  if (!isRunning) {
-    isRunning = true;
-    timer = setInterval(() => {
+  if (!running) {
+    running = true;
+    timerInterval = setInterval(() => {
       if (seconds === 0) {
         if (minutes === 0) {
-          clearInterval(timer);
-          isRunning = false;
-          document.getElementById("speech").textContent = "Break time! 🎉";
-          celebrate();
+          clearInterval(timerInterval);
+          running = false;
+          timerFinished();
           return;
+        } else {
+          minutes--;
+          seconds = 59;
         }
-        minutes--;
-        seconds = 59;
       } else {
         seconds--;
       }
-
-      if (minutes === 0 && seconds <= 10) {
-        document.querySelector(".timer").classList.add("urgent");
-      } else {
-        document.querySelector(".timer").classList.remove("urgent");
-      }
-
       updateDisplay();
     }, 1000);
   }
 }
 
 function pauseTimer() {
-  clearInterval(timer);
-  isRunning = false;
+  clearInterval(timerInterval);
+  running = false;
 }
 
 function resetTimer() {
-  clearInterval(timer);
-  isRunning = false;
-  minutes = 25;
+  clearInterval(timerInterval);
+  running = false;
+  if (workSession) {
+    minutes = 25;
+    speech.textContent = "Stay locked in! 🐧🔒";
+  } else {
+    minutes = 5;
+    speech.textContent = "Break time! 😴";
+  }
   seconds = 0;
   updateDisplay();
-  document.getElementById("speech").textContent = "Stay locked in! 💪";
-  document.querySelector(".timer").classList.remove("urgent");
 }
 
-function celebrate() {
-  const lockwin = document.querySelector(".lockwin");
-  lockwin.classList.add("celebrate");
-  setTimeout(() => lockwin.classList.remove("celebrate"), 1500);
+function timerFinished() {
+  if (workSession) {
+    launchConfetti();
+    lockwin.classList.add("celebrate");
+    setTimeout(() => lockwin.classList.remove("celebrate"), 1000);
+    speech.textContent = "Break time! 😴";
+    workSession = false;
+    minutes = 5;
+  } else {
+    speech.textContent = "Back to work! 💪";
+    workSession = true;
+    minutes = 25;
+  }
+  seconds = 0;
+  updateDisplay();
+  startTimer();
 }
 
+// Event listeners
 startBtn.addEventListener("click", startTimer);
 pauseBtn.addEventListener("click", pauseTimer);
 resetBtn.addEventListener("click", resetTimer);
-
-// Initialize display
 updateDisplay();
 
-// Dragging functionality
-const container = document.querySelector(".lockwin-container");
+// ---------------- Drag Lockwin ----------------
 let isDragging = false;
 let offsetX, offsetY;
 
-container.addEventListener("mousedown", (e) => {
+container.addEventListener('mousedown', (e) => {
   isDragging = true;
   offsetX = e.clientX - container.offsetLeft;
   offsetY = e.clientY - container.offsetTop;
 });
 
-document.addEventListener("mouseup", () => {
-  isDragging = false;
-});
+document.addEventListener('mouseup', () => { isDragging = false; });
 
-document.addEventListener("mousemove", (e) => {
+document.addEventListener('mousemove', (e) => {
   if (isDragging) {
     container.style.left = `${e.clientX - offsetX}px`;
     container.style.top = `${e.clientY - offsetY}px`;
@@ -95,3 +111,67 @@ document.addEventListener("mousemove", (e) => {
     container.style.position = "fixed";
   }
 });
+
+// ---------------- Confetti ----------------
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confettiCount = 120;
+  const confetti = [];
+
+  for (let i = 0; i < confettiCount; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * confettiCount,
+      color: `hsl(${Math.random()*360}, 100%, 50%)`,
+      tilt: Math.random() * 10 - 10,
+      tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+      tiltAngle: 0
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.lineWidth = c.r;
+      ctx.strokeStyle = c.color;
+      ctx.moveTo(c.x + c.tilt + c.r/2, c.y);
+      ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r/2);
+      ctx.stroke();
+    });
+    update();
+  }
+
+  function update() {
+    confetti.forEach(c => {
+      c.tiltAngle += c.tiltAngleIncremental;
+      c.y += (Math.cos(c.d) + 3 + c.r/2)/2;
+      c.x += Math.sin(0.5);
+      c.tilt = Math.sin(c.tiltAngle - c.d/3) * 15;
+      if (c.y > canvas.height) {
+        c.x = Math.random() * canvas.width;
+        c.y = -20;
+      }
+    });
+  }
+
+  let animFrame;
+  function loop() {
+    draw();
+    animFrame = requestAnimationFrame(loop);
+  }
+
+  loop();
+
+  setTimeout(() => {
+    cancelAnimationFrame(animFrame);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }, 4000);
+}

@@ -9,15 +9,11 @@
 <body>
 
   <div class="lockwin-container">
-    <div class="lockwin-wrapper">
-      <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin">
-      <div id="speech" class="speech-bubble">Stay locked in! 💪</div>
-    </div>
-
+    <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin" id="lockwin">
+    <div id="speech" class="speech-bubble">Stay locked in! 💪</div>
     <div class="timer">
-      <span id="minutes">25</span><span class="separator">:</span><span id="seconds">00</span>
+      <span id="minutes">25</span>:<span id="seconds">00</span>
     </div>
-    
     <div class="controls">
       <button id="start">Start</button>
       <button id="pause">Pause</button>
@@ -25,6 +21,7 @@
     </div>
   </div>
 
+  <canvas id="confettiCanvas"></canvas>
   <script src="script.js"></script>
 </body>
 </html>
