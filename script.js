@@ -208,6 +208,16 @@ function launchConfetti() {
 startBtn.addEventListener("click", startTimer);
 pauseBtn.addEventListener("click", pauseTimer);
 resetBtn.addEventListener("click", resetTimer);
+lockwin.addEventListener("click", () => {
+    // Add waddle class
+    lockwin.classList.add("waddle");
+  
+    // Remove it after animation finishes
+    lockwin.addEventListener("animationend", () => {
+      lockwin.classList.remove("waddle");
+    }, { once: true });
+  });
+  
 updateDisplay();
 
 
