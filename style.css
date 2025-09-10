@@ -158,4 +158,23 @@ body {
     box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); 
   }
 
+  .progress-bar {
+    width: 100px;       
+    height: 6px;         
+    background: #ddd;     
+    border-radius: 6px;
+    margin-top: 6px;
+    overflow: hidden;     
+    position: relative;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    width: 100%;          /* starts full */
+    right: 0;
+    position: absolute;
+    background: #00cc66;  /* green by default */
+    border-radius: 6px;
+    transition: width 0.3s linear, background 0.3s ease;
+  }
   

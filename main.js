@@ -5,8 +5,8 @@ let widget;
 
 function createWidget() {
   widget = new BrowserWindow({
-    width: 215,
-    height: 215,
+    width: 220,
+    height: 220,
     frame: false,
     transparent: true,
     alwaysOnTop: true,

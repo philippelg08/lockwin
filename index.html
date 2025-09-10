@@ -1,29 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Lockwin</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Lockwin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-  <div class="lockwin-container">
-    <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin" id="lockwin">
-    <div id="speech" class="speech-bubble">Let's Lock In! 🐧🔒</div>
-    <div id="sessionTracker" class="session-tracker">Sessions: 0</div>
-    <div class="timer">
-      <span id="minutes">25</span>:<span id="seconds">00</span>
+    <div class="lockwin-container">
+        <img src="lockwinHappy.png" alt="Lockwin the penguin" class="lockwin" id="lockwin">
+        <div id="speech" class="speech-bubble">Let's Lock In! 🐧🔒</div>
+        <div id="sessionTracker" class="session-tracker">Sessions: 0</div>
+        <div class="timer">
+            <span id="minutes">25</span>:<span id="seconds">00</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="controls">
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+        </div>
     </div>
-    <div class="controls">
-      <button id="start">Start</button>
-      <button id="pause">Pause</button>
-      <button id="reset">Reset</button>
-    </div>
-  </div>
 
-  <canvas id="confettiCanvas"></canvas>
-  <div id="angryOverlay"></div>
-  <script src="script.js"></script>
+    <canvas id="confettiCanvas"></canvas>
+    <div id="angryOverlay"></div>
+    <script src="script.js"></script>
 </body>
+
 </html>
