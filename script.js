@@ -1,5 +1,5 @@
 let timerInterval;
-let minutes = 1;
+let minutes = 25;
 let seconds = 0;
 let running = false;
 let workSession = true; // true = work, false = break
@@ -92,18 +92,31 @@ function pauseTimer() {
 }
 
 function resetTimer() {
-  clearInterval(timerInterval);
-  running = false;
-  if (workSession) {
-    minutes = 25;
-    speech.textContent = "Let's lock in! 🐧🔒";
-  } else {
-    minutes = 5;
-    speech.textContent = "Break time! 😴";
+    clearInterval(timerInterval);
+    running = false;
+  
+    // Reset time
+    if (workSession) {
+      minutes = 25;
+      speech.textContent = "Let's lock in! 🐧🔒";
+    } else {
+      minutes = 5;
+      speech.textContent = "Break time! 😴";
+    }
+    seconds = 0;
+  
+    // Reset progress bar to full
+    progressFill.style.width = "100%";
+    progressFill.style.background = "#00cc66"; // green default
+  
+    // Clear angry / celebratory states
+    lockwin.classList.remove("angry", "celebrate", "sleepy");
+    speech.classList.remove("angry");
+    angryOverlay.classList.remove("active");
+  
+    updateDisplay();
   }
-  seconds = 0;
-  updateDisplay();
-}
+  
 
 // ---------------- Timer Finished ----------------
 function timerFinished() {
@@ -196,3 +209,99 @@ startBtn.addEventListener("click", startTimer);
 pauseBtn.addEventListener("click", pauseTimer);
 resetBtn.addEventListener("click", resetTimer);
 updateDisplay();
+
+
+// ---------------- Lockwin Mood Manager ----------------
+const moods = {
+    work: [
+      "Keep it up! 💪",
+      "Focus time! 🔒",
+      "Penguin power! 🐧",
+      "You got this! 🐟"
+    ],
+    break: [
+      "Take a breather 😴",
+      "Relax time! 🛌",
+      "Chill mode 🐧",
+      "Fish snacks incoming! 🐟"
+    ],
+    angry: [
+      "Seriously?! 😡",
+      "No slacking! ❌",
+      "I’m watching you… 👀",
+      "Why pause?! 😤"
+    ],
+    celebrate: [
+      "Woohoo! 🎉",
+      "You did it! 🐧",
+      "Time for a break! 🛌",
+      "Yay! More fish for you! 🐟"
+    ]
+  };
+  
+  // Helper to pick a random phrase
+  function randomPhrase(mood) {
+    const arr = moods[mood];
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  
+  // Set Lockwin mood: updates bubble text and animation
+  function setLockwinMood(mood) {
+    // Remove all mood classes first
+    lockwin.classList.remove("angry", "celebrate", "sleepy");
+    speech.classList.remove("angry");
+  
+    switch (mood) {
+      case "work":
+        lockwin.style.filter = "none"; // normal
+        speech.textContent = randomPhrase("work");
+        break;
+      case "break":
+        lockwin.style.filter = "brightness(0.85)"; // slightly sleepy
+        speech.textContent = randomPhrase("break");
+        break;
+      case "angry":
+        lockwin.classList.add("angry");
+        speech.classList.add("angry");
+        speech.textContent = randomPhrase("angry");
+        break;
+      case "celebrate":
+        lockwin.classList.add("celebrate");
+        speech.textContent = randomPhrase("celebrate");
+        break;
+    }
+  }
+  
+  // ---------------- Integrate with Timer ----------------
+  
+  // Start timer → work mood
+  startBtn.addEventListener("click", () => setLockwinMood("work"));
+  
+  // Pause timer → angry mood
+  pauseBtn.addEventListener("click", () => setLockwinMood("angry"));
+  
+  // Reset timer → default work/break mood
+  resetBtn.addEventListener("click", () => {
+    setLockwinMood(workSession ? "work" : "break");
+  });
+  
+  // Timer finished → celebrate or switch mood
+  function timerFinished() {
+    if (workSession) {
+      sessionCount++;
+      sessionTracker.textContent = `Sessions: ${sessionCount}`;
+  
+      launchConfetti();
+      setLockwinMood("celebrate");
+  
+      workSession = false;
+      minutes = 5;
+    } else {
+      setLockwinMood("work");
+      workSession = true;
+      minutes = 25;
+    }
+    seconds = 0;
+    updateDisplay();
+    startTimer();
+  }
