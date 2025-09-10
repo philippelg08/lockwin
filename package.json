@@ -1,0 +1,28 @@
+{
+  "name": "lockwin",
+  "version": "1.0.0",
+  "description": "A motivational penguin buddy that keeps you locked in while studying",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/philippelg08/lockwin.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/philippelg08/lockwin/issues"
+  },
+  "homepage": "https://github.com/philippelg08/lockwin#readme",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "node-gyp": "^11.4.2"
+  },
+  "dependencies": {
+    "active-win": "^8.2.1"
+  }
+}

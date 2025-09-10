@@ -3,17 +3,22 @@ body {
     margin: 0;
     background: #f4f6f9;
   }
-  
+
   .lockwin-container {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;     
     position: fixed;
-    bottom: 20px;
-    right: 40px;
-    cursor: grab;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    cursor: default;
     z-index: 999;
-  }
+    -webkit-app-region: drag;
+}
+  
+
   
   .lockwin {
     width: 80px;  
@@ -39,6 +44,7 @@ body {
     text-align: center;
     max-width: 140px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    -webkit-user-drag: none;
   }
   
   .timer {
@@ -49,6 +55,7 @@ body {
     border-radius: 10px;
     color: #333;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    -webkit-user-drag: none;
   }
   
   @keyframes pulse {
@@ -77,6 +84,7 @@ body {
     font-size: 12px;
     cursor: pointer;
     transition: background 0.2s, transform 0.1s;
+    -webkit-app-region: no-drag;
   }
   
   .controls button:hover {
@@ -110,4 +118,44 @@ body {
     color: #555;
     margin-top: 5px;
     font-family: 'Quicksand', sans-serif;
+    -webkit-user-drag: none;
   }
+
+  /* Fullscreen red overlay */
+#angryOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: opacity 0.5s ease;
+  }
+  
+  #angryOverlay.active {
+    opacity: 1;
+  }
+  
+  /* Angry lockwin shake */
+  .lockwin.angry {
+    content: url("lockwinAngry.png"); /* <-- swap to your angry penguin */
+    animation: shake 0.6s infinite;
+  }
+  
+  @keyframes shake {
+    0% { transform: translate(2px, 2px) rotate(0deg); }
+    25% { transform: translate(-2px, -3px) rotate(-2deg); }
+    50% { transform: translate(-4px, 2px) rotate(2deg); }
+    75% { transform: translate(3px, 2px) rotate(0deg); }
+    100% { transform: translate(2px, -2px) rotate(-2deg); }
+  }
+  
+  .speech-bubble.angry {
+    background: #ff4d4d;  
+    color: #fff;           
+    animation: shake 0.6s infinite;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); 
+  }
+
+  
