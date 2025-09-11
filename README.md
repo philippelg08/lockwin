@@ -7,3 +7,5 @@ Features (so far):
 - Pomodoro timer
 - Session counter
 - Progress Bar
+- Waddles when clicked
+- Sleeps during break time

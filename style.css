@@ -8,7 +8,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;     
+    justify-content: center;
     position: fixed;
     top: 50%;
     left: 50%;
@@ -140,7 +140,7 @@ body {
   
   /* Angry lockwin shake */
   .lockwin.angry {
-    content: url("lockwinAngry.png"); /* <-- swap to your angry penguin */
+    content: url("lockwinAngry.png"); 
     animation: shake 0.6s infinite;
   }
   
@@ -191,4 +191,6 @@ body {
   .lockwin.waddle {
     animation: waddle 0.6s ease;
   }
+
+  
   
