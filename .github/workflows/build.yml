@@ -1,7 +1,9 @@
-name: Build Electron App
+name: Build Lockwin
 
 on:
   push:
+    branches: [ main ]
+  pull_request:
     branches: [ main ]
 
 jobs:
@@ -9,25 +11,26 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - name: Use Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Install dependencies
         run: npm install
 
-      - name: Package Electron app
-        run: npx electron-packager . Lockwin --platform=${{ matrix.os == 'windows-latest' && 'win32' || (matrix.os == 'macos-latest' && 'darwin' || 'linux') }} --arch=x64 --out=dist --overwrite
+      - name: Package app
+        run: |
+          npx electron-packager . Lockwin --platform=${{ matrix.os == 'macos-latest' && 'darwin' || (matrix.os == 'windows-latest' && 'win32' || 'linux') }} --arch=x64 --out=dist --overwrite
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Lockwin-${{ matrix.os }}
-          path: dist/
+          path: dist/**
