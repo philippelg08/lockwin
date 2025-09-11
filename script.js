@@ -1,5 +1,5 @@
 let timerInterval;
-let minutes = 1;
+let minutes = 25;
 let seconds = 0;
 let running = false;
 let workSession = true;

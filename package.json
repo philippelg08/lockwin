@@ -19,7 +19,7 @@
   },
   "homepage": "https://github.com/philippelg08/lockwin#readme",
   "devDependencies": {
-    "electron": "^38.0.0",
+    "electron": "^38.1.0",
     "node-gyp": "^11.4.2"
   },
   "dependencies": {
